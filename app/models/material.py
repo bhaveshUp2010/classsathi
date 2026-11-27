@@ -1,31 +1,24 @@
 """Learning material model for RAG."""
 
 from sqlalchemy import ForeignKey, String, Text, JSON
-from sqlalchemy.dialects.postgresql import VECTOR
+from pgvector.sqlalchemy import Vector
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.db.base import Base, TimestampMixin, UUIDMixin
+from app.db.base import Base, TimestampMixin, uuid_pk, uuid_fk
 
 
-class LearningMaterial(Base, UUIDMixin, TimestampMixin):
+class LearningMaterial(Base, TimestampMixin):
     """LearningMaterial model - educational content for RAG retrieval."""
 
     __tablename__ = "learning_materials"
 
-    subject_id: Mapped[UUIDMixin.id.type] = mapped_column(  # type: ignore[assignment]
-        ForeignKey("subjects.id", ondelete="CASCADE"),
-        nullable=False,
-        index=True,
-    )
-    topic_id: Mapped[UUIDMixin.id.type | None] = mapped_column(  # type: ignore[assignment]
-        ForeignKey("topics.id", ondelete="SET NULL"),
-        nullable=True,
-        index=True,
-    )
+    id: Mapped[uuid_pk] = uuid_pk()
+    subject_id: Mapped[uuid_fk] = uuid_fk("subjects.id", nullable=False)
+    topic_id: Mapped[uuid_fk] = uuid_fk("topics.id", nullable=True)
     content: Mapped[str] = mapped_column(Text, nullable=False)
     language: Mapped[str] = mapped_column(String(10), default="en", nullable=False)
     source: Mapped[str | None] = mapped_column(String(200), nullable=True)
-    embedding: Mapped[list[float] | None] = mapped_column(VECTOR(768), nullable=True)
+    embedding: Mapped[list[float] | None] = mapped_column(Vector(768), nullable=True)
     material_metadata: Mapped[dict | None] = mapped_column(JSON, nullable=True)
 
     # Relationships

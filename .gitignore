@@ -1,0 +1,114 @@
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+wheels/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# ==============================
+# Virtual Environments
+# ==============================
+venv/
+.venv/
+env/
+ENV/
+
+# ==============================
+# Environment Variables / Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# IDE / Editors
+# ==============================
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# ==============================
+# Testing / Coverage
+# ==============================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+test-results/
+
+# ==============================
+# Type Checking / Linting
+# ==============================
+.mypy_cache/
+.pyright/
+.ruff_cache/
+.dmypy.json
+.pyre/
+
+# ==============================
+# Jupyter
+# ==============================
+.ipynb_checkpoints/
+
+# ==============================
+# Logs
+# ==============================
+*.log
+logs/
+
+# ==============================
+# Database Files
+# ==============================
+*.db
+*.sqlite
+*.sqlite3
+
+# ==============================
+# Uploads / Generated Files
+# ==============================
+uploads/*
+!uploads/.gitkeep
+
+media/
+tmp/
+temp/
+
+# ==============================
+# OS Files
+# ==============================
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# ==============================
+# Docker
+# ==============================
+.docker/
+
+# ==============================
+# Alembic
+# ==============================
+# Keep migrations tracked!
+# Do not ignore alembic/versions/
+
+# ==============================
+# Miscellaneous
+# ==============================
+*.bak
+*.orig
+*.old
+w

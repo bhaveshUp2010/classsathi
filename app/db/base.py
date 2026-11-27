@@ -1,10 +1,10 @@
 """SQLAlchemy base model and common utilities."""
 
 from datetime import datetime
-from uuid import uuid4
+from uuid import UUID, uuid4
 
-from sqlalchemy import DateTime, func
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import DateTime, ForeignKey, func
+from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -30,12 +30,23 @@ class TimestampMixin:
     )
 
 
-class UUIDMixin:
-    """Mixin for UUID primary key."""
-
-    id: Mapped[uuid4] = mapped_column(
-        UUID(as_uuid=True),
+# UUID primary key column definition for reuse
+def uuid_pk() -> Mapped[UUID]:
+    """UUID primary key column."""
+    return mapped_column(
+        PG_UUID(as_uuid=True),
         primary_key=True,
         default=uuid4,
         nullable=False,
+    )
+
+
+# Foreign key column definition for UUID references
+def uuid_fk(table_name: str, *, nullable: bool = False, index: bool = True) -> Mapped[UUID | None]:
+    """UUID foreign key column."""
+    return mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey(table_name),
+        nullable=nullable,
+        index=index,
     )
