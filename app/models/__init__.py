@@ -15,6 +15,7 @@ from app.models.assessment import (
 from app.models.question import QuizQuestion
 from app.models.mastery import StudentMastery, LearningRecommendation
 from app.models.material import LearningMaterial
+from app.rag.models.document import RagDocument, RagChunk, DocumentStatus
 
 __all__ = [
     "Tutor",
@@ -32,4 +33,7 @@ __all__ = [
     "StudentMastery",
     "LearningRecommendation",
     "LearningMaterial",
+    "RagDocument",
+    "RagChunk",
+    "DocumentStatus",
 ]

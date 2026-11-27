@@ -28,3 +28,9 @@ passlib[bcrypt]==1.7.4
 
 # Type hints
 typing-extensions==4.12.2
+
+# RAG & AI
+google-genai==1.0.0
+pypdf==5.0.1
+pdfplumber==0.11.0
+tiktoken==0.8.0

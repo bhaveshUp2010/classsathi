@@ -40,6 +40,7 @@ app.add_middleware(
 
 # Include routers
 app.include_router(students.router, prefix="/api/v1")
+app.include_router(rag.router, prefix="/api/v1", tags=["rag"])
 
 
 @app.get("/health", tags=["health"])
