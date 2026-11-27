@@ -3,24 +3,17 @@
 from sqlalchemy import ForeignKey, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.db.base import Base, TimestampMixin, UUIDMixin
+from app.db.base import Base, TimestampMixin, uuid_pk, uuid_fk
 
 
-class Topic(Base, UUIDMixin, TimestampMixin):
+class Topic(Base, TimestampMixin):
     """Topic model - hierarchical topic structure within subjects."""
 
     __tablename__ = "topics"
 
-    subject_id: Mapped[UUIDMixin.id.type] = mapped_column(  # type: ignore[assignment]
-        ForeignKey("subjects.id", ondelete="CASCADE"),
-        nullable=False,
-        index=True,
-    )
-    parent_topic_id: Mapped[UUIDMixin.id.type | None] = mapped_column(  # type: ignore[assignment]
-        ForeignKey("topics.id", ondelete="SET NULL"),
-        nullable=True,
-        index=True,
-    )
+    id: Mapped[uuid_pk] = uuid_pk()
+    subject_id: Mapped[uuid_fk] = uuid_fk("subjects.id", nullable=False)
+    parent_topic_id: Mapped[uuid_fk] = uuid_fk("topics.id", nullable=True)
     name: Mapped[str] = mapped_column(String(100), nullable=False)
     grade: Mapped[str] = mapped_column(String(10), default="8", nullable=False)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
@@ -56,6 +49,11 @@ class Topic(Base, UUIDMixin, TimestampMixin):
     )
     recommendations: Mapped[list["LearningRecommendation"]] = relationship(
         "LearningRecommendation",
+        back_populates="topic",
+        lazy="selectin",
+    )
+    assessments: Mapped[list["Assessment"]] = relationship(
+        "Assessment",
         back_populates="topic",
         lazy="selectin",
     )

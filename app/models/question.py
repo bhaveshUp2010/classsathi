@@ -3,24 +3,17 @@
 from sqlalchemy import ForeignKey, String, Text, Integer, Float, JSON
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.db.base import Base, TimestampMixin, UUIDMixin
+from app.db.base import Base, TimestampMixin, uuid_pk, uuid_fk
 
 
-class QuizQuestion(Base, UUIDMixin, TimestampMixin):
+class QuizQuestion(Base, TimestampMixin):
     """QuizQuestion model - questions with rubrics for assessment."""
 
     __tablename__ = "quiz_questions"
 
-    assessment_id: Mapped[UUIDMixin.id.type] = mapped_column(  # type: ignore[assignment]
-        ForeignKey("assessments.id", ondelete="CASCADE"),
-        nullable=False,
-        index=True,
-    )
-    topic_id: Mapped[UUIDMixin.id.type] = mapped_column(  # type: ignore[assignment]
-        ForeignKey("topics.id", ondelete="CASCADE"),
-        nullable=False,
-        index=True,
-    )
+    id: Mapped[uuid_pk] = uuid_pk()
+    assessment_id: Mapped[uuid_fk] = uuid_fk("assessments.id", nullable=False)
+    topic_id: Mapped[uuid_fk] = uuid_fk("topics.id", nullable=False)
     question: Mapped[str] = mapped_column(Text, nullable=False)
     expected_answer: Mapped[str] = mapped_column(Text, nullable=False)
     rubric: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
