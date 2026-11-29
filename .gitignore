@@ -23,6 +23,12 @@ env/
 ENV/
 
 # ==============================
+# JavaScript
+# ==============================
+node_modules/
+frontend/dist/
+
+# ==============================
 # Environment Variables / Secrets
 # ==============================
 .env
