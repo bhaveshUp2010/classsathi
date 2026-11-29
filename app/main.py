@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import students
+from app.api import lessons, materials, students, subjects
 from app.core.config import get_settings
 from app.db.session import init_db
 
@@ -40,6 +40,9 @@ app.add_middleware(
 
 # Include routers
 app.include_router(students.router, prefix="/api/v1")
+app.include_router(subjects.router, prefix="/api/v1")
+app.include_router(lessons.router, prefix="/api/v1")
+app.include_router(materials.router, prefix="/api/v1")
 
 
 @app.get("/health", tags=["health"])

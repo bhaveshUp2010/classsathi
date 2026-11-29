@@ -110,15 +110,80 @@ classsaathi/
 └── .env.example
 ```
 
-## API Endpoints (M1 - Student Management)
+## API Endpoints
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/v1/students` | Create a new student |
-| GET | `/api/v1/students` | List all students (paginated) |
-| GET | `/api/v1/students/{id}` | Get a student by ID |
-| PATCH | `/api/v1/students/{id}` | Update a student |
-| DELETE | `/api/v1/students/{id}` | Delete a student |
+### Students
+
+| Method | Endpoint | Description | Success | Errors |
+|--------|----------|-------------|---------|--------|
+| POST | `/api/v1/students` | Create a student | `201 StudentResponse` | `404` tutor not found, `422` invalid body |
+| GET | `/api/v1/students?page=1&page_size=20` | List tutor students | `200 {students, total, page, page_size}` | `422` invalid pagination |
+| GET | `/api/v1/students/{student_id}` | Get a student | `200 StudentResponse` | `404` not found |
+| PATCH | `/api/v1/students/{student_id}` | Update a student | `200 StudentResponse` | `404` not found, `422` invalid body |
+| DELETE | `/api/v1/students/{student_id}` | Delete a student | `204` | `404` not found |
+
+### Subjects and topics
+
+| Method | Endpoint | Description | Success | Errors |
+|--------|----------|-------------|---------|--------|
+| GET | `/api/v1/subjects?page=1&page_size=20` | List shared subjects | `200 {subjects, total, page, page_size}` | `422` invalid pagination |
+| GET | `/api/v1/subjects/{subject_id}` | Get a subject | `200 SubjectResponse` | `404` not found |
+| GET | `/api/v1/subjects/{subject_id}/topics?page=1&page_size=20` | List subject topics | `200 {topics, total, page, page_size}` | `404` subject not found, `422` invalid pagination |
+| GET | `/api/v1/topics/{topic_id}` | Get a topic | `200 TopicResponse` | `404` not found |
+
+Subject and topic catalog records are shared and read-only through these routes.
+
+### Lessons
+
+| Method | Endpoint | Description | Success | Errors |
+|--------|----------|-------------|---------|--------|
+| POST | `/api/v1/lessons` | Create a tutor lesson | `201 LessonResponse` | `404` tutor/subject not found, `422` invalid body |
+| GET | `/api/v1/lessons?page=1&page_size=20` | List tutor lessons (optional `subject_id`, `status`) | `200 {lessons, total, page, page_size}` | `422` invalid filters |
+| GET | `/api/v1/lessons/{lesson_id}` | Get a tutor lesson | `200 LessonResponse` | `404` not found |
+| PATCH | `/api/v1/lessons/{lesson_id}` | Update a tutor lesson | `200 LessonResponse` | `404` not found, `422` invalid body |
+| DELETE | `/api/v1/lessons/{lesson_id}` | Delete a tutor lesson | `204` | `404` not found |
+
+Lesson creation request:
+
+```json
+{
+  "subject_id": "subject-uuid",
+  "grade": "8",
+  "title": "Linear equations",
+  "content": "Lesson plan content",
+  "duration_minutes": 40,
+  "language": "en",
+  "difficulty": "mixed",
+  "status": "draft"
+}
+```
+
+### Learning materials and knowledge search
+
+| Method | Endpoint | Description | Success | Errors |
+|--------|----------|-------------|---------|--------|
+| POST | `/api/v1/materials` | Add shared learning material | `201 MaterialResponse` | `404` subject/topic not found, `422` invalid body |
+| GET | `/api/v1/materials?page=1&page_size=20` | List shared materials (optional `subject_id`, `topic_id`, `language`) | `200 {materials, total, page, page_size}` | `422` invalid filters |
+| GET | `/api/v1/materials/{material_id}` | Get a material | `200 MaterialResponse` | `404` not found |
+| DELETE | `/api/v1/materials/{material_id}` | Delete a material | `204` | `404` not found |
+| POST | `/api/v1/knowledge/search` | Search the knowledge base | Not implemented | `501` retrieval service unavailable, `422` invalid body |
+
+Materials are shared catalog content because the current model has no tutor owner. Material creation request:
+
+```json
+{
+  "subject_id": "subject-uuid",
+  "topic_id": "topic-uuid",
+  "content": "Educational content",
+  "language": "en",
+  "source": "Textbook",
+  "material_metadata": {}
+}
+```
+
+Lesson creation returns `LessonResponse` with `id`, `tutor_id`, `subject_id`, `grade`, `title`, `content`, `duration_minutes`, `language`, `difficulty`, `status`, `created_at`, and `updated_at`. Lesson PATCH accepts one or more of those editable lesson fields, excluding `id`, `tutor_id`, and timestamps.
+
+Material creation returns `MaterialResponse` with `id`, `subject_id`, `topic_id`, `content`, `language`, `source`, `material_metadata`, `created_at`, and `updated_at`. Vector embeddings are never included in API responses. List response objects use the keys shown above and include `total`, `page`, and `page_size`. The API uses the fixed demo tutor ID until authentication is implemented.
 
 ## Demo Data
 
