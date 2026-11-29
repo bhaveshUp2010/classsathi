@@ -22,7 +22,7 @@ ClassSaathi helps tutors prepare lessons, conduct assessments, understand indivi
 
 ## Tech Stack
 
-- **Frontend:** React + Tailwind (to be added)
+- **Frontend:** React + Vite
 - **Backend:** FastAPI
 - **Agent Orchestration:** LangGraph
 - **LLM:** Gemini / Groq-compatible
@@ -52,6 +52,16 @@ The API will be available at:
 - **API:** http://localhost:8000
 - **Interactive Docs:** http://localhost:8000/docs
 - **Health Check:** http://localhost:8000/health
+
+Start the frontend in a separate terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The frontend will be available at the local URL printed by Vite.
 
 ### Local Development
 
@@ -90,6 +100,7 @@ classsaathi/
 │   ├── schemas/       # Pydantic schemas
 │   ├── services/      # Business logic
 │   └── main.py        # FastAPI application
+├── frontend/          # React tutor-facing landing page
 ├── scripts/           # Seed scripts
 ├── migrations/        # Alembic migrations
 ├── tests/             # Test files
