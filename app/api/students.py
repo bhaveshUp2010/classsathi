@@ -1,21 +1,16 @@
 """Student API routes."""
 
-from typing import Optional
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.constants import DEMO_TUTOR_ID
 from app.db.session import get_db
 from app.schemas.student import StudentCreate, StudentListResponse, StudentResponse, StudentUpdate
 from app.services.student_service import StudentService
 
 router = APIRouter(prefix="/students", tags=["students"])
-
-
-# For MVP: use a fixed demo tutor ID
-# In production, this would come from authenticated session
-DEMO_TUTOR_ID = UUID("00000000-0000-0000-0000-000000000001")
 
 
 @router.post(
