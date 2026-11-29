@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.subject import Subject
 from app.models.topic import Topic
-from app.models.user import User
+from app.models.tutor import Tutor
 from app.rag.knowledge_base.ncert_loader import NCERTLoader
 from app.rag.knowledge_base.supplemental_loader import SupplementalLoader
 
@@ -165,22 +165,17 @@ async def seed_knowledge_base(
 async def get_or_create_default_tutor(db: AsyncSession) -> UUID:
     """Get or create a default tutor for seeding."""
     from sqlalchemy import select
-    from app.models.user import UserRole
 
-    stmt = select(User).where(User.role == UserRole.TUTOR).limit(1)
+    stmt = select(Tutor).limit(1)
     result = await db.execute(stmt)
     tutor = result.scalar_one_or_none()
 
     if not tutor:
-        tutor = User(
+        tutor = Tutor(
             email="tutor@classsaathi.demo",
-            full_name="Demo Tutor",
-            role=UserRole.TUTOR,
-            is_active=True,
+            name="Demo Tutor",
+            preferred_language="en",
         )
-        # Set a simple password hash for demo
-        from app.core.security import get_password_hash
-        tutor.hashed_password = get_password_hash("demo123")
         db.add(tutor)
         await db.flush()
 

@@ -2,6 +2,7 @@
 
 from sqlalchemy import String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+from typing import List
 
 from app.db.base import Base, TimestampMixin, uuid_pk
 
@@ -17,14 +18,20 @@ class Tutor(Base, TimestampMixin):
     preferred_language: Mapped[str] = mapped_column(String(10), default="en", nullable=False)
 
     # Relationships
-    students: Mapped[list["Student"]] = relationship(
+    students: Mapped[List["Student"]] = relationship(
         "Student",
         back_populates="tutor",
         cascade="all, delete-orphan",
         lazy="selectin",
     )
-    lessons: Mapped[list["Lesson"]] = relationship(
+    lessons: Mapped[List["Lesson"]] = relationship(
         "Lesson",
+        back_populates="tutor",
+        cascade="all, delete-orphan",
+        lazy="selectin",
+    )
+    rag_documents: Mapped[List["RagDocument"]] = relationship(
+        "RagDocument",
         back_populates="tutor",
         cascade="all, delete-orphan",
         lazy="selectin",

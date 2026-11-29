@@ -12,7 +12,7 @@ sys.path.insert(0, str(project_root))
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.db.session import AsyncSessionLocal
+from app.db.session import async_session_maker
 from app.rag.knowledge_base.seeder import seed_knowledge_base, get_or_create_default_tutor
 
 
@@ -22,7 +22,7 @@ async def main():
     print("ClassSaathi RAG Knowledge Base Seeder")
     print("=" * 60)
 
-    async with AsyncSessionLocal() as db:
+    async with async_session_maker() as db:
         # Get or create default tutor
         tutor_id = await get_or_create_default_tutor(db)
         print(f"Using tutor ID: {tutor_id}")

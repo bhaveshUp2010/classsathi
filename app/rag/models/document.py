@@ -71,7 +71,7 @@ class RagChunk(Base, TimestampMixin):
     document_id: Mapped[uuid_fk] = uuid_fk("rag_documents.id", nullable=False)
     chunk_index: Mapped[int] = mapped_column(Integer, nullable=False)
     content: Mapped[str] = mapped_column(Text, nullable=False)
-    embedding: Mapped[List[float] | None] = mapped_column(Vector(768), nullable=True)
+    embedding: Mapped[List[float] | None] = mapped_column(Vector(3072), nullable=True)
     token_count: Mapped[int] = mapped_column(Integer, nullable=False)
     chunk_metadata: Mapped[dict | None] = mapped_column(JSON, nullable=True)
 

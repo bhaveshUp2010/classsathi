@@ -12,9 +12,9 @@ from app.core.config import get_settings
 class GeminiEmbeddingService:
     """Service for generating embeddings using Google Gemini."""
 
-    def __init__(self, api_key: str | None = None, model: str = "text-embedding-004"):
+    def __init__(self, api_key: str | None = None, model: str = "gemini-embedding-001"):
         self.model = model
-        self.dimension = 768
+        self.dimension = 3072
         self.api_key = api_key or get_settings().GEMINI_API_KEY or os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
 
         if not self.api_key:

@@ -377,8 +377,8 @@ This chapter helps develop reading comprehension, vocabulary, grammar, and creat
         return placeholders.get(key, f"Chapter {chapter_num}: {chapter_name}\n\nPlaceholder content for development.")
 
     async def _get_or_create_topic(self, subject_id: UUID, chapter_name: str) -> Topic | None:
-        """Find existing topic or return None (will create via seeder)."""
+        """Find existing topic by exact name match."""
         from sqlalchemy import select
-        stmt = select(Topic).where(Topic.subject_id == subject_id, Topic.name.ilike(f"%{chapter_name}%"))
+        stmt = select(Topic).where(Topic.subject_id == subject_id, Topic.name == chapter_name)
         result = await self.db.execute(stmt)
         return result.scalar_one_or_none()

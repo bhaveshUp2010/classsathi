@@ -6,6 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import students
+from app.api import rag_router, rag_agent_router
 from app.core.config import get_settings
 from app.db.session import init_db
 
@@ -40,7 +41,8 @@ app.add_middleware(
 
 # Include routers
 app.include_router(students.router, prefix="/api/v1")
-app.include_router(rag.router, prefix="/api/v1", tags=["rag"])
+app.include_router(rag_router, prefix="/api/v1", tags=["rag"])
+app.include_router(rag_agent_router, prefix="/api/v1", tags=["rag-agent"])
 
 
 @app.get("/health", tags=["health"])

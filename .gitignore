@@ -112,3 +112,6 @@ desktop.ini
 *.orig
 *.old
 w
+
+
+data/
